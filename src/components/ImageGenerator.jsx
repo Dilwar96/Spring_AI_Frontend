@@ -13,6 +13,8 @@ import {
 import ImageIcon from "@mui/icons-material/Image"
 import { buttonStyles, textFieldStyles, cardStyles, cardContentStyles, titleStyles } from "./styles"
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
+
 function ImageGenerator() {
   const [prompt, setPrompt] = useState("")
   const [imageCount, setImageCount] = useState(1)
@@ -30,7 +32,7 @@ function ImageGenerator() {
       setLoading(true)
       setError("")
       setImageUrls([])
-      const response = await fetch(`http://localhost:8080/generate-images?prompt=${encodeURIComponent(prompt)}&n=${imageCount}`, {
+      const response = await fetch(`${API_BASE_URL}/generate-images?prompt=${encodeURIComponent(prompt)}&n=${imageCount}`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",

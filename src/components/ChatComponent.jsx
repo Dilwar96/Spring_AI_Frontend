@@ -13,6 +13,8 @@ import {
 import SendIcon from "@mui/icons-material/Send"
 import { buttonStyles, textFieldStyles, cardStyles, cardContentStyles, titleStyles, responseHeaderStyles, responseTextStyles, outputPaperStyles } from "./styles"
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
+
 function ChatComponent() {
   const [prompt, setPrompt] = useState("")
   const [chatResponses, setChatResponses] = useState("")
@@ -29,7 +31,7 @@ function ChatComponent() {
       setLoading(true)
       setError("")
       const encodedPrompt = encodeURIComponent(prompt)
-      const response = await fetch(`http://localhost:8080/ask-ai?prompt=${encodedPrompt}`, {
+      const response = await fetch(`${API_BASE_URL}/ask-ai?prompt=${encodedPrompt}`, {
         method: "GET",
       })
 

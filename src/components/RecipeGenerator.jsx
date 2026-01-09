@@ -17,6 +17,8 @@ import {
 import RestaurantIcon from "@mui/icons-material/Restaurant"
 import { buttonStyles, textFieldStyles, cardStyles, cardContentStyles, titleStyles, responseHeaderStyles, responseTextStyles, outputPaperStyles } from "./styles"
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
+
 function RecipeGenerator() {
   const [ingredients, setIngredients] = useState("")
   const [cuisine, setCuisine] = useState("any")
@@ -35,7 +37,7 @@ function RecipeGenerator() {
       setLoading(true)
       setError("")
       const response = await fetch(
-        `http://localhost:8080/recipe-creator?ingredients=${encodeURIComponent(ingredients)}&cuisine=${encodeURIComponent(cuisine)}&dietaryRestrictions=${encodeURIComponent(dietaryRestrictions)}`,
+        `${API_BASE_URL}/recipe-creator?ingredients=${encodeURIComponent(ingredients)}&cuisine=${encodeURIComponent(cuisine)}&dietaryRestrictions=${encodeURIComponent(dietaryRestrictions)}`,
         { method: "GET" }
       )
       if (!response.ok) {
